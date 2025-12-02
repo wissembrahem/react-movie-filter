@@ -1,29 +1,58 @@
 import { useState, useEffect } from 'react'
 import './App.css'
-import films from "./data/films"
+
+
+const films = [
+  { title: 'Inception', genre: 'Fantascienza' },
+  { title: 'Il Padrino', genre: 'Thriller' },
+  { title: 'Titanic', genre: 'Romantico' },
+  { title: 'Batman', genre: 'Azione' },
+  { title: 'Interstellar', genre: 'Fantascienza' },
+  { title: 'Pulp Fiction', genre: 'Thriller' },
+]
 
 
 function App() {
   const [search, setSearch] = useState("");
-  const [filtredArraay, setFiltredArray] = useState(films);
+  const [filtredArray, SetFiltredArray] = useState(films);
 
   useEffect(() => {
-const newArray = films.filter((todo) => todo.title.includes(search));
-setFiltredArray(newArray);
+    if (search === "") {
+       SetFiltredArray(films)
+    } else {
+    const newArray = films.filter((films) => films.genre === search);
+    SetFiltredArray(newArray);
+    }
   }, [search]);
 
+
   return (
-    <><main>
-      <div>
+    <>
+      <main>
         <h1>my films</h1>
-        <ul>
-          {
-            filtredArraay.map((film , index) => {
-              <li key={index}>{film.title}</li>
-            })
-          }
-        </ul>
-      </div>
+
+        <label>Seleziona genere</label>
+        <select value={search} onChange={(event) => setSearch(event.target.value)}>
+          <option value="">Seleziona genere</option>
+          <option value="Fantascienza">Fantascienza</option>
+          <option value="Thriller">Thriller</option>
+          <option value="Romantico">Romantico</option>
+          <option value="Azione">Azione</option>
+        </select>
+
+        <div>
+          <div>
+            {filtredArray.map((element, index) => {
+
+              return <div key={index}>
+                <h1>{element.title}</h1>
+                <p>{element.genre}</p>
+              </div>
+            })}
+
+
+          </div>
+        </div>
       </main>
     </>
   )
